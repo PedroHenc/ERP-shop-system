@@ -188,7 +188,7 @@ public class ReportService {
         return days;
     }
 
-    private static ZoneId zone(String value) {
+    static ZoneId zone(String value) {
         if (!StringUtils.hasText(value)) {
             return ZoneOffset.UTC;
         }
