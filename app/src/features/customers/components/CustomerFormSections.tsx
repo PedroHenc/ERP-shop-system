@@ -7,6 +7,7 @@ import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import type { CustomerFormValues } from '@/features/customers/schema'
+import { StatusBadge } from '@/shared/components/StatusBadge'
 import { RecordMeta } from '@/shared/forms/RecordMeta'
 
 type Form = UseFormReturn<CustomerFormValues>
@@ -99,7 +100,8 @@ export function CustomerSummary({ form, createdDate, lastModifiedDate }: Custome
         <CardTitle>{tc('form.summary')}</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
-        <ActiveSwitch form={form} />
+        {/* New customers are always active; the switch is for who edits them. */}
+        {createdDate ? <ActiveSwitch form={form} /> : <StatusBadge active />}
         <RecordMeta createdDate={createdDate} lastModifiedDate={lastModifiedDate} />
       </CardContent>
     </Card>

@@ -27,6 +27,8 @@ describe('CustomerFormPage', () => {
     )
     const { user, router } = renderRoute('/customers/new', { role: 'CASHIER' })
     await user.type(await screen.findByLabelText('Name'), 'Maria')
+    // Always created active: a cashier could not undo the opposite.
+    expect(screen.queryByRole('switch', { name: 'Active' })).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(router.state.location.pathname).toBe('/customers'))
     expect(posted).toHaveBeenCalledWith({ name: 'Maria', phone: null, email: null, active: true, version: null })
@@ -55,6 +57,7 @@ describe('CustomerFormPage', () => {
     )
     const { user, router } = renderRoute('/customers/7/edit', { role: 'MANAGER' })
     const phone = await screen.findByLabelText('Phone')
+    expect(screen.getByRole('switch', { name: 'Active' })).toBeChecked()
     await user.clear(phone)
     await user.click(screen.getByRole('button', { name: 'Save' }))
     await waitFor(() => expect(router.state.location.pathname).toBe('/customers/7'))

@@ -61,10 +61,12 @@ public class CustomerService {
         return toResponse(findEntityById(id));
     }
 
+    /** A new customer is always active: deactivating takes the write permission, which a cashier lacks. */
     @Transactional
     public CustomerResponse create(CustomerRequest request) {
         TbCustomer customer = new TbCustomer();
         apply(customer, request);
+        customer.setActive(true);
         return toResponse(customerRepository.save(customer));
     }
 

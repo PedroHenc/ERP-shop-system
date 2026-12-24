@@ -54,6 +54,13 @@ class CustomerServiceTest {
     }
 
     @Test
+    void aNewCustomerIsAlwaysActive() {
+        when(customerRepository.save(any(TbCustomer.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        assertThat(customerService.create(new CustomerRequest("Maria", null, null, false, null)).active()).isTrue();
+    }
+
+    @Test
     void updateWithStaleVersionThrowsConflict() {
         when(customerRepository.findById(1L)).thenReturn(Optional.of(maria(2)));
 
