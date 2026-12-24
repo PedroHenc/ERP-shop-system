@@ -10,12 +10,14 @@ import com.pedrohenc.erp.entity.PaymentMethod;
 import com.pedrohenc.erp.entity.SaleStatus;
 import com.pedrohenc.erp.entity.StockMovementReason;
 import com.pedrohenc.erp.entity.StockMovementType;
+import com.pedrohenc.erp.entity.TbCustomer;
 import com.pedrohenc.erp.entity.TbProduct;
 import com.pedrohenc.erp.entity.TbSale;
 import com.pedrohenc.erp.entity.TbSaleItem;
 import com.pedrohenc.erp.entity.TbUser;
 import com.pedrohenc.erp.exception.FieldErrorException;
 import com.pedrohenc.erp.exception.ResourceNotFoundException;
+import com.pedrohenc.erp.repository.CustomerRepository;
 import com.pedrohenc.erp.repository.ProductRepository;
 import com.pedrohenc.erp.repository.SaleRepository;
 import com.pedrohenc.erp.repository.StoreRepository;
@@ -48,15 +50,18 @@ public class SaleService {
 
     private final SaleRepository saleRepository;
     private final ProductRepository productRepository;
+    private final CustomerRepository customerRepository;
     private final StoreRepository storeRepository;
     private final UserRepository userRepository;
     private final StockMovementService stockMovementService;
     private final Clock clock;
 
-    public SaleService(SaleRepository saleRepository, ProductRepository productRepository, StoreRepository storeRepository,
-                       UserRepository userRepository, StockMovementService stockMovementService, Clock clock) {
+    public SaleService(SaleRepository saleRepository, ProductRepository productRepository, CustomerRepository customerRepository,
+                       StoreRepository storeRepository, UserRepository userRepository, StockMovementService stockMovementService,
+                       Clock clock) {
         this.saleRepository = saleRepository;
         this.productRepository = productRepository;
+        this.customerRepository = customerRepository;
         this.storeRepository = storeRepository;
         this.userRepository = userRepository;
         this.stockMovementService = stockMovementService;
@@ -67,6 +72,7 @@ public class SaleService {
     public SaleResponse create(long actingUserId, SaleRequest request) {
         TbUser author = userRepository.findById(actingUserId)
                 .orElseThrow(() -> new ResourceNotFoundException("User", actingUserId));
+        TbCustomer customer = findCustomer(request.customerId());
 
         // The same product twice (scanned twice) becomes one line; sorted by id for the lock order.
         Map<Long, BigDecimal[]> lines = new TreeMap<>();
@@ -84,6 +90,7 @@ public class SaleService {
                 .status(SaleStatus.COMPLETED)
                 .paymentMethod(request.paymentMethod())
                 .note(StringUtils.hasText(request.note()) ? request.note().trim() : null)
+                .customer(customer)
                 .createdBy(author)
                 .createdAt(clock.instant())
                 .build();
@@ -197,8 +204,22 @@ public class SaleService {
         return new SalePageResponse(
                 result.getContent().stream().map(sale -> new SaleSummaryResponse(sale.getId(), sale.getNumber(), sale.getStatus(),
                         sale.getTotal(), sale.getPaymentMethod(), counts.getOrDefault(sale.getId(), 0L),
+                        sale.getCustomer() == null ? null : sale.getCustomer().getName(),
                         sale.getCreatedBy() == null ? null : sale.getCreatedBy().getName(), sale.getCreatedAt())).toList(),
                 result.getNumber(), result.getSize(), result.getTotalElements(), result.getTotalPages(), result.isLast());
+    }
+
+    /** The customer of a sale being closed, or null when it has none. */
+    private TbCustomer findCustomer(Long id) {
+        if (id == null) {
+            return null;
+        }
+        TbCustomer customer = customerRepository.findById(id)
+                .orElseThrow(() -> new FieldErrorException("customerId", "The customer of this sale no longer exists"));
+        if (!customer.getActive()) {
+            throw new FieldErrorException("customerId", customer.getName() + " is inactive and cannot be set on a sale");
+        }
+        return customer;
     }
 
     private static Specification<TbSale> specification(SalePageRequest request) {
@@ -212,6 +233,9 @@ public class SaleService {
             }
             if (request.number() != null) {
                 predicate = cb.and(predicate, cb.equal(root.get("number"), request.number()));
+            }
+            if (request.customerId() != null) {
+                predicate = cb.and(predicate, cb.equal(root.get("customer").get("id"), request.customerId()));
             }
             if (request.from() != null) {
                 predicate = cb.and(predicate, cb.greaterThanOrEqualTo(root.get("createdAt"), request.from()));

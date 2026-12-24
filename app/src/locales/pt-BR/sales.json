@@ -76,6 +76,7 @@
     },
     "emptyTitle": "Nenhuma venda neste período",
     "emptyDescription": "As vendas fechadas no caixa aparecem aqui.",
+    "customers": "Clientes",
     "openPos": "Abrir o caixa",
     "error": "Não foi possível carregar as vendas.",
     "number": "Venda nº {{number}}",
@@ -98,6 +99,7 @@
     "lineTotal": "Total",
     "itemsDiscount": "Descontos nos itens",
     "paid": "Recebido",
+    "customer": "Cliente",
     "closedBy": "Fechada por {{name}}",
     "cancelledBy": "Cancelada por {{name}} · {{date}}",
     "deletedProduct": "produto excluído"
@@ -117,6 +119,7 @@
     "filename": "vendas",
     "number": "Venda",
     "date": "Data",
+    "customer": "Cliente",
     "cashier": "Caixa",
     "items": "Itens",
     "payment": "Pagamento",

@@ -1,0 +1,73 @@
+{
+  "title": "Clientes",
+  "description": "Quem compra na sua loja e o que já comprou.",
+  "validation": {
+    "required": "Este campo é obrigatório",
+    "maxLength20": "Deve ter no máximo 20 caracteres",
+    "maxLength150": "Deve ter no máximo 150 caracteres",
+    "email": "Informe um e-mail válido"
+  },
+  "form": {
+    "newTitle": "Novo cliente",
+    "editTitle": "Editar cliente",
+    "saved": "Cliente salvo",
+    "notFound": "Cliente não encontrado",
+    "backToCustomers": "Voltar para clientes",
+    "conflictTitle": "Este cliente foi alterado por outra pessoa",
+    "conflictDescription": "Recarregue para obter os dados mais recentes. Suas alterações não salvas serão perdidas.",
+    "reload": "Recarregar",
+    "saveError": "Não foi possível salvar o cliente",
+    "details": "Dados",
+    "detailsHelp": "Só o nome é obrigatório. Peça telefone ou e-mail apenas se for usar.",
+    "fields": {
+      "name": "Nome",
+      "phone": "Telefone",
+      "email": "E-mail",
+      "active": "Ativo"
+    }
+  },
+  "list": {
+    "newCustomer": "Novo cliente",
+    "emptyTitle": "Nenhum cliente ainda",
+    "emptyDescription": "Cadastre clientes aqui ou ao fechar uma venda.",
+    "error": "Não foi possível carregar os clientes",
+    "rowActions": "Ações",
+    "searchCustomers": "Nome, telefone ou e-mail"
+  },
+  "columns": {
+    "name": "Cliente",
+    "phone": "Telefone",
+    "email": "E-mail",
+    "status": "Situação",
+    "actions": "Ações"
+  },
+  "actions": {
+    "deactivate": "Desativar",
+    "activate": "Ativar"
+  },
+  "status": {
+    "deactivated": "Cliente desativado",
+    "activated": "Cliente ativado",
+    "notFound": "Este cliente não existe mais. A lista foi atualizada."
+  },
+  "detail": {
+    "contact": "Contato"
+  },
+  "purchases": {
+    "title": "Histórico de compras",
+    "description": "Vendas fechadas com este cliente, da mais nova para a mais antiga.",
+    "empty": "Nenhuma compra ainda.",
+    "error": "Não foi possível carregar as compras."
+  },
+  "picker": {
+    "label": "Cliente (opcional)",
+    "selected": "Cliente: {{name}}",
+    "search": "Nome, telefone ou e-mail",
+    "empty": "Nenhum cliente ativo encontrado.",
+    "remove": "Remover cliente",
+    "newHint": "O cliente já entra nesta venda."
+  },
+  "export": {
+    "filename": "clientes"
+  }
+}

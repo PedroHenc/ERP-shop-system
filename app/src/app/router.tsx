@@ -2,6 +2,9 @@ import type { RouteObject } from 'react-router'
 import { LoginPage } from '@/features/auth/pages/LoginPage'
 import { ProfilePage } from '@/features/auth/pages/ProfilePage'
 import { BrandListPage } from '@/features/brands/pages/BrandListPage'
+import { CustomerDetailPage } from '@/features/customers/pages/CustomerDetailPage'
+import { CustomerFormPage } from '@/features/customers/pages/CustomerFormPage'
+import { CustomerListPage } from '@/features/customers/pages/CustomerListPage'
 import { DashboardPage } from '@/features/dashboard/DashboardPage'
 import { ProductFormPage } from '@/features/products/pages/ProductFormPage'
 import { ProductListPage } from '@/features/products/pages/ProductListPage'
@@ -126,6 +129,42 @@ export const routes: RouteObject[] = [
             element: (
               <RequireRole permission="sales.write">
                 <SalesPage />
+              </RequireRole>
+            ),
+          },
+          {
+            path: 'customers',
+            ...h({ labelKey: 'nav.sales', to: '/sales' }, { labelKey: 'nav.customers' }),
+            element: (
+              <RequireRole permission="customers.read">
+                <CustomerListPage />
+              </RequireRole>
+            ),
+          },
+          {
+            path: 'customers/new',
+            ...h({ labelKey: 'nav.sales', to: '/sales' }, { labelKey: 'nav.customers', to: '/customers' }, { labelKey: 'breadcrumb.new' }),
+            element: (
+              <RequireRole permission="customers.create">
+                <CustomerFormPage />
+              </RequireRole>
+            ),
+          },
+          {
+            path: 'customers/:id',
+            ...h({ labelKey: 'nav.sales', to: '/sales' }, { labelKey: 'nav.customers', to: '/customers' }, { labelKey: 'breadcrumb.customer' }),
+            element: (
+              <RequireRole permission="customers.read">
+                <CustomerDetailPage />
+              </RequireRole>
+            ),
+          },
+          {
+            path: 'customers/:id/edit',
+            ...h({ labelKey: 'nav.sales', to: '/sales' }, { labelKey: 'nav.customers', to: '/customers' }, { labelKey: 'breadcrumb.edit' }),
+            element: (
+              <RequireRole permission="customers.write">
+                <CustomerFormPage />
               </RequireRole>
             ),
           },

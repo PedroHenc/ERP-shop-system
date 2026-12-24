@@ -4,6 +4,7 @@ import { initReactI18next } from 'react-i18next'
 import enCommon from '@/locales/en/common.json'
 import enAuth from '@/locales/en/auth.json'
 import enBrands from '@/locales/en/brands.json'
+import enCustomers from '@/locales/en/customers.json'
 import enSuppliers from '@/locales/en/suppliers.json'
 import enProducts from '@/locales/en/products.json'
 import enPurchases from '@/locales/en/purchases.json'
@@ -16,6 +17,7 @@ import enUsers from '@/locales/en/users.json'
 import ptBRCommon from '@/locales/pt-BR/common.json'
 import ptBRAuth from '@/locales/pt-BR/auth.json'
 import ptBRBrands from '@/locales/pt-BR/brands.json'
+import ptBRCustomers from '@/locales/pt-BR/customers.json'
 import ptBRSuppliers from '@/locales/pt-BR/suppliers.json'
 import ptBRProducts from '@/locales/pt-BR/products.json'
 import ptBRPurchases from '@/locales/pt-BR/purchases.json'
@@ -37,6 +39,7 @@ export const resources = {
     products: enProducts,
     purchases: enPurchases,
     brands: enBrands,
+    customers: enCustomers,
     suppliers: enSuppliers,
     stock: enStock,
     store: enStore,
@@ -51,6 +54,7 @@ export const resources = {
     products: ptBRProducts,
     purchases: ptBRPurchases,
     brands: ptBRBrands,
+    customers: ptBRCustomers,
     suppliers: ptBRSuppliers,
     stock: ptBRStock,
     store: ptBRStore,

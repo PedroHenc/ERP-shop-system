@@ -28,7 +28,8 @@ export interface NavItem {
 export const navItems: NavItem[] = [
   { to: '/', labelKey: 'nav.home', emoji: '🏠', icon: RiHome5Line },
   { to: '/pos', labelKey: 'nav.pos', emoji: '🛒', icon: RiShoppingCart2Line, permission: 'sales.write' },
-  { to: '/sales', labelKey: 'nav.sales', emoji: '🧾', icon: RiReceiptLine, permission: 'sales.write' },
+  // Customers live under sales (a button on that page), like suppliers under purchases.
+  { to: '/sales', labelKey: 'nav.sales', emoji: '🧾', icon: RiReceiptLine, permission: 'sales.write', also: ['/customers'] },
   { to: '/products', labelKey: 'nav.products', emoji: '📦', icon: RiBox3Line },
   { to: '/brands', labelKey: 'nav.brands', emoji: '🏷️', icon: RiPriceTag3Line },
   { to: '/stock', labelKey: 'nav.stock', emoji: '🔄', icon: RiArrowLeftRightLine, permission: 'stock.move' },

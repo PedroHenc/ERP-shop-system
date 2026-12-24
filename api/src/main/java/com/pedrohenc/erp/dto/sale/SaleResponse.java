@@ -23,6 +23,8 @@ public record SaleResponse(
         BigDecimal amountPaid,
         BigDecimal change,
         String note,
+        Long customerId,
+        String customerName,
         String createdByName,
         Instant createdAt,
         Instant cancelledAt,
@@ -44,7 +46,8 @@ public record SaleResponse(
     public static SaleResponse from(TbSale sale) {
         return new SaleResponse(sale.getId(), sale.getNumber(), sale.getStatus(), sale.getSubtotal(), sale.getItemsDiscount(),
                 sale.getDiscount(), sale.getTotal(), sale.getPaymentMethod(), sale.getAmountPaid(), sale.getChange(),
-                sale.getNote(), name(sale.getCreatedBy()), sale.getCreatedAt(), sale.getCancelledAt(),
+                sale.getNote(), sale.getCustomer() == null ? null : sale.getCustomer().getId(),
+                sale.getCustomer() == null ? null : sale.getCustomer().getName(), name(sale.getCreatedBy()), sale.getCreatedAt(), sale.getCancelledAt(),
                 name(sale.getCancelledBy()), sale.getCancelReason(), sale.getItems().stream().map(Item::from).toList());
     }
 

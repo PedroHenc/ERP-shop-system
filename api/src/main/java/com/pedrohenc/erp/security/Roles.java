@@ -22,6 +22,12 @@ public final class Roles {
     public static final String SALES = "hasAnyRole('ADMIN','MANAGER','CASHIER')";
     /** Cancelling a sale (returns its stock). */
     public static final String SALES_CANCEL = "hasAnyRole('ADMIN','MANAGER')";
+    /** Finding a customer for a sale and reading their purchases: whoever reads sales. */
+    public static final String CUSTOMER_READ = SALES;
+    /** Registering a customer, which the cashier does during a sale. */
+    public static final String CUSTOMER_CREATE = SALES;
+    /** Editing and (de)activating customers. */
+    public static final String CUSTOMER_WRITE = "hasAnyRole('ADMIN','MANAGER')";
     /** The reports (values of stock and movements). */
     public static final String REPORTS = "hasAnyRole('ADMIN','MANAGER')";
     public static final String ADMIN = "hasRole('ADMIN')";

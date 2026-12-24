@@ -2,6 +2,7 @@ import { RiReceiptLine } from '@remixicon/react'
 import { type ReactNode, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
+import { useCan } from '@/app/auth/permissions'
 import { useCurrency } from '@/app/currency-provider'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -28,6 +29,7 @@ export function SalesPage() {
   const { t, i18n } = useTranslation('sales')
   const { t: tc } = useTranslation()
   const { formatMoney } = useCurrency()
+  const canSeeCustomers = useCan('customers.read')
   const { params, update, updateFilters, clearFilters } = useListSearchParams(saleListParams)
   // Recomputed with the params only, so "today" stays stable while the user pages.
   const query = useMemo(() => toSaleQuery(params), [params])
@@ -122,7 +124,23 @@ export function SalesPage() {
 
   return (
     <>
-      <PageHeader title={t('history.title')} description={t('history.description')} actions={<ExportSalesButton query={query} />} />
+      <PageHeader
+        title={t('history.title')}
+        description={t('history.description')}
+        actions={
+          <>
+            {canSeeCustomers ? (
+              <Button asChild variant="outline">
+                <Link to="/customers">
+                  <span aria-hidden="true">🙋</span>
+                  {t('history.customers')}
+                </Link>
+              </Button>
+            ) : null}
+            <ExportSalesButton query={query} />
+          </>
+        }
+      />
       <div className="mb-4 grid grid-cols-2 gap-4 lg:grid-cols-3">
         <KpiCard
           variant="accent"

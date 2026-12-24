@@ -1,0 +1,73 @@
+{
+  "title": "Customers",
+  "description": "Who buys from your store, and what they bought.",
+  "validation": {
+    "required": "This field is required",
+    "maxLength20": "Must be at most 20 characters",
+    "maxLength150": "Must be at most 150 characters",
+    "email": "Enter a valid email"
+  },
+  "form": {
+    "newTitle": "New customer",
+    "editTitle": "Edit customer",
+    "saved": "Customer saved",
+    "notFound": "Customer not found",
+    "backToCustomers": "Back to customers",
+    "conflictTitle": "This customer was changed by someone else",
+    "conflictDescription": "Reload to get the latest data. Your unsaved changes will be lost.",
+    "reload": "Reload",
+    "saveError": "Could not save the customer",
+    "details": "Details",
+    "detailsHelp": "Only the name is required. Ask for a phone or an email only if you will use it.",
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "active": "Active"
+    }
+  },
+  "list": {
+    "newCustomer": "New customer",
+    "emptyTitle": "No customers yet",
+    "emptyDescription": "Register customers here or while closing a sale.",
+    "error": "Could not load the customers",
+    "rowActions": "Actions",
+    "searchCustomers": "Name, phone or email"
+  },
+  "columns": {
+    "name": "Customer",
+    "phone": "Phone",
+    "email": "Email",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "actions": {
+    "deactivate": "Deactivate",
+    "activate": "Activate"
+  },
+  "status": {
+    "deactivated": "Customer deactivated",
+    "activated": "Customer activated",
+    "notFound": "This customer no longer exists. The list was refreshed."
+  },
+  "detail": {
+    "contact": "Contact"
+  },
+  "purchases": {
+    "title": "Purchase history",
+    "description": "Sales closed with this customer, newest first.",
+    "empty": "No purchases yet.",
+    "error": "Could not load the purchases."
+  },
+  "picker": {
+    "label": "Customer (optional)",
+    "selected": "Customer: {{name}}",
+    "search": "Name, phone or email",
+    "empty": "No active customer found.",
+    "remove": "Remove customer",
+    "newHint": "They are added to this sale right away."
+  },
+  "export": {
+    "filename": "customers"
+  }
+}

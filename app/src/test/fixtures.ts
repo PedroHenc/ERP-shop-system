@@ -1,6 +1,7 @@
 import type { DashboardSummary } from '@/features/dashboard/types'
 import type { AuthUser } from '@/app/auth/types'
 import type { BrandDetail, BrandPage } from '@/features/brands/types'
+import type { Customer, CustomerPage } from '@/features/customers/types'
 import type { Supplier, SupplierPage } from '@/features/suppliers/types'
 import type { Product, ProductPage } from '@/features/products/types'
 import type { StockMovement, StockMovementPage } from '@/features/stock/types'
@@ -85,6 +86,32 @@ export function supplierFixture(overrides: Partial<Supplier> = {}): Supplier {
 }
 
 export function supplierPageFixture(content: Supplier[], overrides: Partial<SupplierPage> = {}): SupplierPage {
+  return {
+    content,
+    page: 0,
+    size: 20,
+    totalElements: content.length,
+    totalPages: 1,
+    last: true,
+    ...overrides,
+  }
+}
+
+export function customerFixture(overrides: Partial<Customer> = {}): Customer {
+  return {
+    id: 1,
+    version: 0,
+    name: 'Maria Souza',
+    phone: '(11) 99999-0000',
+    email: 'maria@mail.test',
+    active: true,
+    createdDate: '2026-01-15T10:00:00',
+    lastModifiedDate: '2026-01-15T10:00:00',
+    ...overrides,
+  }
+}
+
+export function customerPageFixture(content: Customer[], overrides: Partial<CustomerPage> = {}): CustomerPage {
   return {
     content,
     page: 0,
