@@ -97,7 +97,7 @@ Cada módulo deve ter, no mínimo: CRUD completo, validações de negócio, e te
 - Produtos: listagem, cadastro, edição, detalhes
 - Estoque: movimentações, ajuste de inventário, alertas
 - Fornecedores: listagem e cadastro
-- Clientes: listagem e cadastro
+- Clientes: listagem, cadastro, edição e detalhe com histórico de compras
 - Vendas: nova venda (PDV), histórico, detalhe de venda
 - Financeiro: contas a pagar/receber, fluxo de caixa
 - Relatórios: filtros por período, exportação (CSV/PDF)
@@ -185,7 +185,7 @@ No plano grátis a API hiberna após 15 minutos sem uso; a primeira requisição
 
 ### 5.2.2 Lojas (multi-loja)
 
-O sistema atende várias lojas no mesmo banco. Os dados de cada loja (produtos, marcas, fornecedores, produto-fornecedor, usuários e refresh tokens) têm a coluna `store_id`, filtrada automaticamente pelo Hibernate (`@TenantId`); a loja vem da claim `store` do access token.
+O sistema atende várias lojas no mesmo banco. Os dados de cada loja (produtos, marcas, fornecedores, clientes, produto-fornecedor, usuários e refresh tokens) têm a coluna `store_id`, filtrada automaticamente pelo Hibernate (`@TenantId`); a loja vem da claim `store` do access token.
 
 - **Queries nativas não passam por esse filtro** e precisam restringir `store_id` à mão. Hoje as únicas são as checagens de e-mail do `UserRepository`, globais de propósito.
 - A migration `V2__stores.sql` cria `tb_stores` e move todos os dados existentes para a loja 1 ("Loja principal").
@@ -225,6 +225,12 @@ POST   /suppliers
 PUT    /suppliers/{id}
 PATCH  /suppliers/{id}/status
 
+GET    /customers/page?search=&active=
+GET    /customers/{id}
+POST   /customers
+PUT    /customers/{id}
+PATCH  /customers/{id}/status
+
 GET    /stock-movements/page?productId=&type=&from=&to=
 POST   /products/{id}/stock-movements
 
@@ -240,7 +246,7 @@ POST   /purchase-orders/{id}/receive
 POST   /purchase-orders/{id}/cancel
 
 POST   /sales
-GET    /sales/page?status=&paymentMethod=&number=&from=&to=
+GET    /sales/page?status=&paymentMethod=&number=&customerId=&from=&to=
 GET    /sales/summary?from=&to=
 GET    /sales/{id}
 POST   /sales/{id}/cancel
@@ -261,7 +267,7 @@ GET    /reports/sales?from=&to=&zone=
 GET    /reports/stock?from=&to=&zone=
 ```
 
-Marcas (`/brands`) e fornecedores (`/suppliers`) não possuem `DELETE`: são desativados via `PATCH .../status`.
+Marcas (`/brands`), fornecedores (`/suppliers`) e clientes (`/customers`) não possuem `DELETE`: são desativados via `PATCH .../status`.
 
 **Estoque.** Depois de criado, o estoque de um produto só muda por movimentações: `ENTRY` (soma), `EXIT` (subtrai) e `ADJUSTMENT` (o estoque passa a ser a quantidade contada; a diferença fica registrada), cada uma com um motivo e observação opcional. O `stockQuantity` do `POST /products` vira a movimentação `INITIAL`; no `PUT /products/{id}` ele é ignorado. Uma saída que deixaria o estoque negativo é recusada (400 em `errors.quantity`), a menos que o produto permita estoque negativo. Cada movimentação trava a linha do produto, então movimentações simultâneas não vendem mais do que existe. Mover o estoque não muda a `version` do produto, e um formulário de edição aberto continua salvando.
 
@@ -276,6 +282,12 @@ Regras:
 - os produtos são travados em ordem de id, então vendas, cancelamentos e movimentações simultâneas não vendem além do estoque nem se travam entre si.
 
 O cancelamento (Gerente e Admin) devolve o estoque como entrada "Devolução de cliente" e mantém a venda no histórico. `GET /products/page?search=` acha produtos por nome, por SKU ou pelo código de barras exato; é a busca do caixa.
+
+**Clientes.** Ficam dentro de Vendas (botão "Clientes" no topo da página; a aba Vendas também fica marcada em `/customers`).
+- **Dados pessoais**: só o nome é obrigatório; telefone e e-mail são opcionais. CPF, endereço e data de nascimento não são coletados, porque nada no sistema os usa hoje.
+- **Busca**: `search` acha por nome, e-mail ou telefone. O telefone é comparado só pelos dígitos, então `(11) 99999-0000` e `11999990000` se encontram.
+- **Na venda**: o cliente é opcional (`customerId` no `POST /sales`). O caixa busca ou cadastra o cliente sem perder o carrinho. Cliente inativo ou de outra loja é recusado (400 em `errors.customerId`). Vendas sem cliente, inclusive todas as anteriores à `V11__customers.sql`, continuam iguais.
+- **Histórico**: o detalhe do cliente lista as compras dele, inclusive as canceladas, com `GET /sales/page?customerId=`. A venda aponta para o cadastro em vez de copiar o nome, então corrigir ou anonimizar um cliente vale também para o histórico.
 
 **Resumo e relatório de vendas.** `GET /sales/summary` traz faturamento, número de vendas, ticket médio e canceladas de um período. Quem vende pode ver; é o que alimenta "Vendas de hoje" no painel e o topo da página Vendas. `GET /reports/sales` (Admin e Gerente) traz os mesmos totais e os descontos, uma série diária no fuso de quem consulta, os 10 mais vendidos e o faturamento por forma de pagamento. Vendas canceladas ficam fora dos valores. Os mais vendidos contam cada item com o próprio desconto, antes do desconto na venda inteira.
 
@@ -311,7 +323,7 @@ Cada código novo vira uma linha com o código de barras preenchido e o SKU suge
 
 **Limpeza.** Um job diário (04:30, configurável em `app.scan-cleanup.cron`) apaga as sessões de leitura de código vencidas há mais de um dia.
 
-**Relatórios.** `GET /reports/stock` resume um período de até um ano: valor que entrou e que saiu (quantidade × preço de venda atual, já que ainda não há preço de custo), uma série diária agrupada no fuso `zone` (IANA) de quem consulta, os produtos que mais saíram, perdas e avarias, movimentações por motivo e o valor do estoque de hoje por categoria. `from` (inclusivo) e `to` (exclusivo) são instantes, e o navegador os calcula a partir dos dias locais. No app, cada lista (produtos, marcas, fornecedores, usuários e movimentações) e cada seção dos relatórios exporta CSV com os filtros atuais e todas as páginas, até 10 mil linhas. Em pt-BR o arquivo usa `;` e vírgula decimal, que é o que o Excel espera.
+**Relatórios.** `GET /reports/stock` resume um período de até um ano: valor que entrou e que saiu (quantidade × preço de venda atual, já que ainda não há preço de custo), uma série diária agrupada no fuso `zone` (IANA) de quem consulta, os produtos que mais saíram, perdas e avarias, movimentações por motivo e o valor do estoque de hoje por categoria. `from` (inclusivo) e `to` (exclusivo) são instantes, e o navegador os calcula a partir dos dias locais. No app, cada lista (produtos, marcas, fornecedores, clientes, usuários e movimentações) e cada seção dos relatórios exporta CSV com os filtros atuais e todas as páginas, até 10 mil linhas. Em pt-BR o arquivo usa `;` e vírgula decimal, que é o que o Excel espera.
 
 (Lista ilustrativa — detalhar por módulo conforme o desenvolvimento avança.)
 
@@ -326,6 +338,8 @@ Os perfis são `ADMIN` (Admin), `MANAGER` (Gerente), `STOCK` (Estoque) e `CASHIE
 | Produtos: ler | ✔ | ✔ | ✔ | ✔ |
 | Vendas: vender e consultar | ✔ | ✔ | — | ✔ |
 | Vendas: cancelar | ✔ | ✔ | — | — |
+| Clientes: consultar (com histórico) e cadastrar | ✔ | ✔ | — | ✔ |
+| Clientes: editar, status e exportar no app | ✔ | ✔ | — | — |
 | Produtos: criar, editar, excluir | ✔ | ✔ | ✔ | — |
 | Marcas: ler (inclui `GET /brands`) | ✔ | ✔ | ✔ | ✔ |
 | Marcas: criar, editar, status | ✔ | ✔ | ✔ | — |
@@ -345,7 +359,7 @@ Controle de acesso a nível de rota (front) e endpoint (backend, via `@PreAuthor
 ### Fase 1 — Fundação
 
 - Autenticação/usuários e permissões (entregue)
-- Cadastro de produtos, fornecedores (entregue) e clientes
+- Cadastro de produtos, fornecedores e clientes (entregue)
 - Estrutura base do front (layout, navegação, tema shadcn/ui + Tailwind)
 
 ### Fase 2 — Operação

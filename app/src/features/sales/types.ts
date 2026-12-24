@@ -12,6 +12,8 @@ export interface SaleRequest {
   /** Cash only: what the customer handed over (the change is the difference). */
   amountPaid?: number
   note?: string | null
+  /** Left out for an anonymous sale. */
+  customerId?: number
 }
 
 export interface SaleItem {
@@ -39,6 +41,8 @@ export interface Sale {
   amountPaid: number
   change: number
   note: string | null
+  customerId: number | null
+  customerName: string | null
   createdByName: string | null
   createdAt: string
   cancelledAt: string | null
@@ -54,6 +58,7 @@ export interface SaleSummary {
   total: number
   paymentMethod: PaymentMethod
   itemCount: number
+  customerName: string | null
   createdByName: string | null
   createdAt: string
 }
@@ -73,6 +78,7 @@ export interface SaleQuery {
   status?: SaleStatus
   paymentMethod?: PaymentMethod
   number?: number
+  customerId?: number
   /** ISO instants: `from` inclusive, `to` exclusive. */
   from?: string
   to?: string

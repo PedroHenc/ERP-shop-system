@@ -12,11 +12,13 @@ import type { SaleSummary } from '../types'
 interface SaleListProps {
   sales: SaleSummary[]
   loading: boolean
+  /** Off on the customer's own page. */
+  showCustomer?: boolean
   onOpen: (sale: SaleSummary) => void
 }
 
-/** Sales as list rows: number and time, who closed it, payment, status and total. Each row opens the sale. */
-export function SaleList({ sales, loading, onOpen }: SaleListProps) {
+/** Sales as list rows: number and time, who bought and who closed it, payment, status and total. Each row opens the sale. */
+export function SaleList({ sales, loading, showCustomer = true, onOpen }: SaleListProps) {
   const { t, i18n } = useTranslation('sales')
   const { formatMoney } = useCurrency()
   const date = useMemo(() => new Intl.DateTimeFormat(i18n.language, { dateStyle: 'short', timeStyle: 'short' }), [i18n.language])
@@ -72,6 +74,7 @@ export function SaleList({ sales, loading, onOpen }: SaleListProps) {
                 <span className="text-muted-foreground line-clamp-2 text-[13px] sm:line-clamp-1">
                   <time dateTime={sale.createdAt}>{date.format(new Date(sale.createdAt))}</time>
                   {' · '}
+                  {showCustomer && sale.customerName ? `${sale.customerName} · ` : ''}
                   {t('history.items', { count: sale.itemCount })} · {t(`payment.${sale.paymentMethod}`)}
                   {sale.createdByName ? ` · ${t('history.by', { name: sale.createdByName })}` : ''}
                 </span>

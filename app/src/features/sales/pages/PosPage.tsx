@@ -8,6 +8,8 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { CustomerPicker } from '@/features/customers/components/CustomerPicker'
+import type { Customer } from '@/features/customers/types'
 import { isApiError } from '@/shared/api/http'
 import { PageHeader } from '@/shared/components/PageHeader'
 import { Panel } from '@/shared/components/Panel'
@@ -36,6 +38,7 @@ export function PosPage() {
   const searchRef = useRef<HTMLInputElement>(null)
   const create = useCreateSale()
   const [lines, setLines] = useState<CartLine[]>([])
+  const [customer, setCustomer] = useState<Customer | null>(null)
   const [discountText, setDiscountText] = useState('')
   const [method, setMethod] = useState<PaymentMethod>('CASH')
   const [receivedText, setReceivedText] = useState('')
@@ -52,6 +55,7 @@ export function PosPage() {
 
   function resetSale() {
     setLines([])
+    setCustomer(null)
     setDiscountText('')
     setReceivedText('')
     setMethod('CASH')
@@ -68,6 +72,7 @@ export function PosPage() {
         discount: discount > 0 ? discount : undefined,
         paymentMethod: method,
         amountPaid: method === 'CASH' ? received : undefined,
+        customerId: customer?.id,
       })
       setDone(sale)
     } catch (error) {
@@ -111,6 +116,14 @@ export function PosPage() {
           />
 
           <div className="flex flex-col gap-4 border-t px-3 pt-4">
+            <CustomerPicker
+              value={customer}
+              onChange={(next) => {
+                setCustomer(next)
+                setFailure(null)
+              }}
+            />
+
             <dl className="flex flex-col gap-2 text-sm">
               <div className="flex justify-between">
                 <dt className="text-muted-foreground">{t('cart.subtotal')}</dt>

@@ -12,6 +12,7 @@ export function ExportSalesButton({ query }: { query: SaleQuery }) {
     { header: t('export.number'), value: (s) => s.number },
     { header: t('export.date'), value: (s) => date.format(new Date(s.createdAt)) },
     { header: t('export.cashier'), value: (s) => s.createdByName },
+    { header: t('export.customer'), value: (s) => s.customerName },
     { header: t('export.items'), value: (s) => s.itemCount },
     { header: t('export.payment'), value: (s) => t(`payment.${s.paymentMethod}`) },
     { header: t('export.status'), value: (s) => t(`history.status.${s.status}`) },

@@ -13,6 +13,7 @@
     "pos": "Caixa",
     "sales": "Vendas",
     "products": "Produtos",
+    "customers": "Clientes",
     "suppliers": "Fornecedores",
     "brands": "Marcas",
     "stock": "Estoque",
@@ -173,6 +174,7 @@
     "profile": "Meu perfil",
     "store": "Minha loja",
     "batch": "Vários produtos",
+    "customer": "Cliente",
     "order": "Pedido"
   },
   "form": {

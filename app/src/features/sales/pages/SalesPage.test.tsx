@@ -6,13 +6,13 @@ import { API, server } from '@/test/server'
 import type { Sale, SaleSummary } from '../types'
 
 const summary = (overrides: Partial<SaleSummary> = {}): SaleSummary => ({
-  id: 7, number: 12, status: 'COMPLETED', total: 39.8, paymentMethod: 'PIX', itemCount: 2, createdByName: 'Bruno Caixa',
+  id: 7, number: 12, status: 'COMPLETED', total: 39.8, paymentMethod: 'PIX', itemCount: 2, customerName: null, createdByName: 'Bruno Caixa',
   createdAt: '2026-10-30T15:00:00Z', ...overrides,
 })
 
 const detail = (overrides: Partial<Sale> = {}): Sale => ({
   id: 7, number: 12, status: 'COMPLETED', subtotal: 41.8, itemsDiscount: 2, discount: 0, total: 39.8, paymentMethod: 'PIX',
-  amountPaid: 39.8, change: 0, note: null, createdByName: 'Bruno Caixa', createdAt: '2026-10-30T15:00:00Z', cancelledAt: null,
+  amountPaid: 39.8, change: 0, note: null, customerId: null, customerName: null, createdByName: 'Bruno Caixa', createdAt: '2026-10-30T15:00:00Z', cancelledAt: null,
   cancelledByName: null, cancelReason: null,
   items: [
     { id: 1, productId: 1, sku: 'C-1', name: 'Coffee', unitOfMeasure: 'UNIT', quantity: 2, unitPrice: 19.9, discount: 2, total: 37.8 },
@@ -75,6 +75,22 @@ describe('SalesPage', () => {
     // The coffee line's discount, and the same amount in the totals.
     expect(within(dialog).getAllByText('−$2.00')).toHaveLength(2)
     expect(within(dialog).queryByRole('button', { name: 'Cancel sale' })).not.toBeInTheDocument()
+  })
+
+  it('shows who bought in the list and links to them from the sale', async () => {
+    server.use(
+      http.get(`${API}/sales/page`, () =>
+        HttpResponse.json({ content: [summary({ customerName: 'Maria Souza' })], page: 0, size: 20, totalElements: 1, totalPages: 1, last: true }),
+      ),
+      http.get(`${API}/sales/summary`, () => HttpResponse.json({ sales: 1, revenue: 39.8, averageTicket: 39.8, cancelled: 0 })),
+      http.get(`${API}/sales/7`, () => HttpResponse.json(detail({ customerId: 3, customerName: 'Maria Souza' }))),
+    )
+    const { user } = renderRoute('/sales', { role: 'CASHIER' })
+    const row = await screen.findByRole('button', { name: 'Open sale #12' })
+    expect(row).toHaveTextContent('Maria Souza · 2 items')
+    expect(screen.getByRole('link', { name: 'Customers' })).toHaveAttribute('href', '/customers')
+    await user.click(row)
+    expect(await screen.findByRole('link', { name: 'Maria Souza' })).toHaveAttribute('href', '/customers/3')
   })
 
   it('lets a manager cancel a sale with a reason', async () => {

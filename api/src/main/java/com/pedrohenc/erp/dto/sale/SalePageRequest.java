@@ -15,6 +15,7 @@ public record SalePageRequest(
         SaleStatus status,
         PaymentMethod paymentMethod,
         Long number,
+        Long customerId,
         @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant from,
         @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant to
 ) {

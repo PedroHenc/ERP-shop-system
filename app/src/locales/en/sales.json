@@ -76,6 +76,7 @@
     },
     "emptyTitle": "No sales in this period",
     "emptyDescription": "Sales closed at the point of sale show up here.",
+    "customers": "Customers",
     "openPos": "Open the point of sale",
     "error": "Could not load the sales.",
     "number": "Sale #{{number}}",
@@ -98,6 +99,7 @@
     "lineTotal": "Total",
     "itemsDiscount": "Item discounts",
     "paid": "Received",
+    "customer": "Customer",
     "closedBy": "Closed by {{name}}",
     "cancelledBy": "Cancelled by {{name}} · {{date}}",
     "deletedProduct": "deleted product"
@@ -117,6 +119,7 @@
     "filename": "sales",
     "number": "Sale",
     "date": "Date",
+    "customer": "Customer",
     "cashier": "Cashier",
     "items": "Items",
     "payment": "Payment",

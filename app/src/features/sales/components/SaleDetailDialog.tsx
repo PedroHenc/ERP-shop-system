@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import { toast } from 'sonner'
 import { useCan } from '@/app/auth/permissions'
 import { useCurrency } from '@/app/currency-provider'
@@ -70,7 +71,7 @@ function CancelForm({ sale, onDone, onBack }: { sale: Sale; onDone: () => void; 
   )
 }
 
-function SaleDetail({ sale }: { sale: Sale }) {
+function SaleDetail({ sale, onLeave }: { sale: Sale; onLeave: () => void }) {
   const { t, i18n } = useTranslation('sales')
   const { formatMoney } = useCurrency()
   const format = useFormatQuantity()
@@ -85,6 +86,14 @@ function SaleDetail({ sale }: { sale: Sale }) {
             {sale.cancelReason ? ` — “${sale.cancelReason}”` : ''}
           </AlertDescription>
         </Alert>
+      ) : null}
+      {sale.customerId !== null ? (
+        <p className="text-sm">
+          <span className="text-muted-foreground">{t('detail.customer')}: </span>
+          <Link to={`/customers/${sale.customerId}`} className="font-semibold hover:underline" onClick={onLeave}>
+            {sale.customerName}
+          </Link>
+        </p>
       ) : null}
       <table className="w-full text-sm tabular-nums">
         <caption className="sr-only">{t('detail.items')}</caption>
@@ -192,7 +201,7 @@ export function SaleDetailDialog({ saleId, onOpenChange }: SaleDetailDialogProps
           <CancelForm sale={sale} onBack={() => setCancelling(false)} onDone={() => setCancelling(false)} />
         ) : (
           <>
-            <SaleDetail sale={sale} />
+            <SaleDetail sale={sale} onLeave={() => onOpenChange(false)} />
             {canCancel && sale.status === 'COMPLETED' ? (
               <DialogFooter>
                 <Button type="button" variant="outline" className="text-destructive" onClick={() => setCancelling(true)}>

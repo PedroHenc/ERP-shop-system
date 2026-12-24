@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import { describe, expect, it, vi } from 'vitest'
-import { productFixture, productPageFixture } from '@/test/fixtures'
+import { customerFixture, customerPageFixture, productFixture, productPageFixture } from '@/test/fixtures'
 import { renderRoute } from '@/test/render'
 import { API, server } from '@/test/server'
 import type { Sale } from '../types'
@@ -25,7 +25,7 @@ function mockCatalog() {
 function sale(overrides: Partial<Sale> = {}): Sale {
   return {
     id: 9, number: 12, status: 'COMPLETED', subtotal: 39.8, itemsDiscount: 0, discount: 0, total: 39.8, paymentMethod: 'CASH',
-    amountPaid: 50, change: 10.2, note: null, createdByName: 'Ana Admin', createdAt: '2026-10-30T15:00:00Z', cancelledAt: null,
+    amountPaid: 50, change: 10.2, note: null, customerId: null, customerName: null, createdByName: 'Ana Admin', createdAt: '2026-10-30T15:00:00Z', cancelledAt: null,
     cancelledByName: null, cancelReason: null, items: [], ...overrides,
   }
 }
@@ -122,6 +122,91 @@ describe('PosPage', () => {
 
     expect(await screen.findByText('Not enough stock of Coffee: 0 available')).toBeInTheDocument()
     expect(screen.getByLabelText('Quantity of Coffee')).toBeInTheDocument()
+  })
+
+  it('sends the picked customer with the sale and starts the next one without them', async () => {
+    mockCatalog()
+    const posted = vi.fn()
+    const searched = vi.fn()
+    server.use(
+      http.get(`${API}/customers/page`, ({ request }) => {
+        const query = new URL(request.url).searchParams
+        searched(query.get('search'), query.get('active'))
+        return HttpResponse.json(customerPageFixture([customerFixture({ id: 3 })]))
+      }),
+      http.post(`${API}/sales`, async ({ request }) => {
+        posted(await request.json())
+        return HttpResponse.json(sale({ paymentMethod: 'PIX' }), { status: 201 })
+      }),
+    )
+    const { user } = renderRoute('/pos', { role: 'CASHIER' })
+    await user.type(await screen.findByRole('searchbox'), 'C-1{Enter}')
+    await screen.findByLabelText('Quantity of Coffee')
+    await user.click(screen.getByRole('combobox', { name: 'Customer (optional)' }))
+    await user.type(await screen.findByPlaceholderText('Name, phone or email'), '1199')
+    await waitFor(() => expect(searched).toHaveBeenCalledWith('1199', 'true'))
+    await user.click(await screen.findByRole('option', { name: /Maria Souza/ }))
+    expect(await screen.findByRole('combobox', { name: 'Customer: Maria Souza' })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('tab', { name: 'Pix' }))
+    await user.click(screen.getByRole('button', { name: /Close sale/ }))
+    await user.click(await screen.findByRole('button', { name: 'New sale' }))
+    expect(posted).toHaveBeenCalledWith({ items: [{ productId: 1, quantity: 1 }], paymentMethod: 'PIX', customerId: 3 })
+    expect(await screen.findByRole('combobox', { name: 'Customer (optional)' })).toBeInTheDocument()
+  })
+
+  it('takes the first customer found with Enter, never one of the previous search', async () => {
+    mockCatalog()
+    const all = [customerFixture({ id: 1, name: 'Ana' }), customerFixture({ id: 3 })]
+    server.use(
+      http.get(`${API}/customers/page`, ({ request }) => {
+        const term = (new URL(request.url).searchParams.get('search') ?? '').toLowerCase()
+        return HttpResponse.json(customerPageFixture(all.filter((c) => c.name.toLowerCase().includes(term))))
+      }),
+    )
+    const { user } = renderRoute('/pos', { role: 'CASHIER' })
+    await user.click(await screen.findByRole('combobox', { name: 'Customer (optional)' }))
+    await screen.findByRole('option', { name: /Ana/ })
+    await user.type(screen.getByPlaceholderText('Name, phone or email'), 'maria{Enter}')
+    // Too early: Ana is still listed, and must not be taken.
+    expect(screen.getByRole('combobox', { name: 'Customer (optional)', hidden: true })).toBeInTheDocument()
+    await waitFor(() => expect(screen.queryByRole('option', { name: /Ana/ })).not.toBeInTheDocument())
+    await waitFor(() => expect(screen.getByRole('option', { name: /Maria Souza/ })).toHaveAttribute('aria-selected', 'true'))
+    await user.keyboard('{Enter}')
+    expect(await screen.findByRole('combobox', { name: 'Customer: Maria Souza' })).toBeInTheDocument()
+  })
+
+  it('registers a customer without losing the cart, and lets go of them', async () => {
+    mockCatalog()
+    const created = vi.fn()
+    server.use(
+      http.get(`${API}/customers/page`, () => HttpResponse.json(customerPageFixture([]))),
+      http.post(`${API}/customers`, async ({ request }) => {
+        created(await request.json())
+        return HttpResponse.json(customerFixture({ id: 5, name: 'Bruno' }), { status: 201 })
+      }),
+    )
+    const { user } = renderRoute('/pos', { role: 'CASHIER' })
+    await user.type(await screen.findByRole('searchbox'), 'C-1{Enter}')
+    await screen.findByLabelText('Quantity of Coffee')
+    await user.click(screen.getByRole('combobox', { name: 'Customer (optional)' }))
+    await user.type(await screen.findByPlaceholderText('Name, phone or email'), '11 98888')
+    expect(await screen.findByText('No active customer found.')).toBeInTheDocument()
+    await user.click(screen.getByRole('option', { name: 'New customer' }))
+
+    const dialog = await screen.findByRole('dialog', { name: 'New customer' })
+    // The searched number starts the phone.
+    expect(within(dialog).getByLabelText('Phone')).toHaveValue('11 98888')
+    await user.click(within(dialog).getByRole('button', { name: 'Save' }))
+    expect(await within(dialog).findByText('This field is required')).toBeInTheDocument()
+    await user.type(within(dialog).getByLabelText('Name'), 'Bruno')
+    await user.click(within(dialog).getByRole('button', { name: 'Save' }))
+
+    expect(await screen.findByRole('combobox', { name: 'Customer: Bruno' })).toBeInTheDocument()
+    expect(created).toHaveBeenCalledWith({ name: 'Bruno', phone: '11 98888', email: null, active: true, version: null })
+    expect(screen.getByLabelText('Quantity of Coffee')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Remove customer' }))
+    expect(screen.getByRole('combobox', { name: 'Customer (optional)' })).toBeInTheDocument()
   })
 
   it('is not open to the stock team', async () => {

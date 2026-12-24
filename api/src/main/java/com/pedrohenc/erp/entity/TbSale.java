@@ -80,6 +80,11 @@ public class TbSale {
     @Column(length = 500, updatable = false)
     private String note;
 
+    /** Who bought, when the cashier says so; null for an anonymous sale. */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "customer_id", updatable = false)
+    private TbCustomer customer;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by_user_id", updatable = false)
     private TbUser createdBy;
