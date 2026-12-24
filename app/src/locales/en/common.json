@@ -24,7 +24,8 @@
       "purchasing": "Purchasing",
       "admin": "Administration"
     },
-    "purchases": "Purchases"
+    "purchases": "Purchases",
+    "finance": "Finance"
   },
   "actions": {
     "save": "Save",
@@ -173,7 +174,8 @@
     "profile": "My profile",
     "store": "My store",
     "batch": "Several products",
-    "order": "Order"
+    "order": "Order",
+    "payable": "Bill"
   },
   "form": {
     "unsaved": "Unsaved changes",

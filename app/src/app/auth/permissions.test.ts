@@ -4,8 +4,8 @@ import { ROLE_PERMISSIONS, can } from './permissions'
 describe('permission matrix', () => {
   it('matches the spec matrix', () => {
     expect(ROLE_PERMISSIONS).toEqual({
-      ADMIN: ['sales.write', 'sales.cancel', 'products.write', 'brands.write', 'stock.move', 'reports.read', 'suppliers.read', 'suppliers.write', 'users.manage', 'store.manage', 'purchases.read', 'purchases.write'],
-      MANAGER: ['sales.write', 'sales.cancel', 'products.write', 'brands.write', 'stock.move', 'reports.read', 'suppliers.read', 'suppliers.write', 'purchases.read', 'purchases.write'],
+      ADMIN: ['sales.write', 'sales.cancel', 'products.write', 'brands.write', 'stock.move', 'reports.read', 'suppliers.read', 'suppliers.write', 'users.manage', 'store.manage', 'purchases.read', 'purchases.write', 'finance.manage'],
+      MANAGER: ['sales.write', 'sales.cancel', 'products.write', 'brands.write', 'stock.move', 'reports.read', 'suppliers.read', 'suppliers.write', 'purchases.read', 'purchases.write', 'finance.manage'],
       STOCK: ['products.write', 'brands.write', 'stock.move', 'suppliers.read', 'purchases.read'],
       CASHIER: ['sales.write'],
     })
@@ -21,5 +21,6 @@ describe('permission matrix', () => {
     expect(can('STOCK', 'sales.write')).toBe(false)
     expect(can('CASHIER', 'sales.write')).toBe(true)
     expect(can('CASHIER', 'sales.cancel')).toBe(false)
+    expect(can('STOCK', 'finance.manage')).toBe(false)
   })
 })

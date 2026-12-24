@@ -1,5 +1,6 @@
 import {
   RiArrowLeftRightLine,
+  RiBillLine,
   RiBox3Line,
   RiHome5Line,
   RiInboxArchiveLine,
@@ -14,7 +15,7 @@ import type { Permission } from '@/app/auth/permissions'
 
 export interface NavItem {
   to: string
-  labelKey: 'nav.home' | 'nav.pos' | 'nav.sales' | 'nav.products' | 'nav.suppliers' | 'nav.purchases' | 'nav.brands' | 'nav.stock' | 'nav.reports' | 'nav.users'
+  labelKey: 'nav.home' | 'nav.pos' | 'nav.sales' | 'nav.products' | 'nav.suppliers' | 'nav.purchases' | 'nav.finance' | 'nav.brands' | 'nav.stock' | 'nav.reports' | 'nav.users'
   /** Shown before the label (decorative: hidden from screen readers, the label names the page). */
   emoji: string
   /** The same, as a line icon, for those who prefer icons to emojis (Preferences). */
@@ -32,8 +33,9 @@ export const navItems: NavItem[] = [
   { to: '/products', labelKey: 'nav.products', emoji: '📦', icon: RiBox3Line },
   { to: '/brands', labelKey: 'nav.brands', emoji: '🏷️', icon: RiPriceTag3Line },
   { to: '/stock', labelKey: 'nav.stock', emoji: '🔄', icon: RiArrowLeftRightLine, permission: 'stock.move' },
-  // Suppliers live under purchases (a button on that page), which keeps the bar at nine tabs.
+  // Suppliers live under purchases (a button on that page), which keeps the bar short.
   { to: '/purchases', labelKey: 'nav.purchases', emoji: '📥', icon: RiInboxArchiveLine, permission: 'purchases.read', also: ['/suppliers'] },
+  { to: '/payables', labelKey: 'nav.finance', emoji: '💸', icon: RiBillLine, permission: 'finance.manage' },
   { to: '/reports', labelKey: 'nav.reports', emoji: '📈', icon: RiLineChartLine, permission: 'reports.read' },
   { to: '/users', labelKey: 'nav.users', emoji: '👥', icon: RiTeamLine, permission: 'users.manage' },
 ]

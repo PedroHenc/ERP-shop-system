@@ -54,4 +54,9 @@ public class TbSupplier extends Audit {
     @Column(nullable = false)
     @Builder.Default
     private Boolean active = true;
+
+    /** The trade name when there is one, as people call the supplier. */
+    public String displayName() {
+        return tradeName != null && !tradeName.isBlank() ? tradeName : legalName;
+    }
 }

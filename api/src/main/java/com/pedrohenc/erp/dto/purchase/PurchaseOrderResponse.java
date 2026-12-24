@@ -55,8 +55,7 @@ public record PurchaseOrderResponse(
 
     /** The trade name when there is one, as people call the supplier. */
     public static String supplierName(TbPurchaseOrder order) {
-        String trade = order.getSupplier().getTradeName();
-        return trade != null && !trade.isBlank() ? trade : order.getSupplier().getLegalName();
+        return order.getSupplier().displayName();
     }
 
     private static String name(TbUser user) {

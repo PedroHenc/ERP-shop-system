@@ -1,0 +1,105 @@
+{
+  "title": "Contas a pagar",
+  "description": "O que a loja deve: o que vai vencer, o que venceu e o que já foi pago.",
+  "status": {
+    "OPEN": "Em aberto",
+    "PAID": "Paga",
+    "CANCELLED": "Cancelada",
+    "overdue_one": "Vencida há {{count}} dia",
+    "overdue_other": "Vencida há {{count}} dias",
+    "dueToday": "Vence hoje"
+  },
+  "list": {
+    "label": "Contas a pagar",
+    "new": "Nova conta",
+    "error": "Não foi possível carregar as contas",
+    "emptyTitle": "Nenhuma conta em aberto",
+    "emptyDescription": "Cadastre aluguel, impostos ou contas de fornecedores. Um pedido de compra recebido também pode virar conta.",
+    "statusLabel": "Situação",
+    "view": {
+      "open": "Em aberto",
+      "overdue": "Vencidas",
+      "paid": "Pagas",
+      "cancelled": "Canceladas",
+      "all": "Todas"
+    },
+    "search": "Buscar conta ou fornecedor",
+    "anySupplier": "Qualquer fornecedor",
+    "dueFrom": "Vence de",
+    "dueTo": "Vence até",
+    "due": "vencimento {{date}}",
+    "paidOn": "paga em {{date}}",
+    "pay": "Pagar",
+    "payOne": "Pagar {{description}}"
+  },
+  "form": {
+    "newTitle": "Nova conta",
+    "newDescription": "O que precisa ser pago, para quem e até quando.",
+    "editTitle": "Conta",
+    "notFound": "Conta não encontrada",
+    "back": "Voltar para contas a pagar",
+    "description": "Descrição",
+    "descriptionPlaceholder": "Aluguel, energia, nota do fornecedor…",
+    "supplier": "Fornecedor",
+    "noSupplier": "Sem fornecedor",
+    "amount": "Valor",
+    "dueDate": "Vencimento",
+    "notes": "Observações",
+    "notesPlaceholder": "Código de barras, chave Pix, parcela…",
+    "fromOrder": "O fornecedor e o valor vêm do",
+    "saved": "Conta salva",
+    "saveError": "Não foi possível salvar a conta"
+  },
+  "validation": {
+    "required": "Informe a descrição",
+    "maxLength200": "Use até 200 caracteres",
+    "amount": "Informe um valor acima de zero, com até 2 casas decimais",
+    "dueDate": "Escolha o vencimento"
+  },
+  "method": {
+    "CASH": "Dinheiro",
+    "PIX": "Pix",
+    "DEBIT_CARD": "Cartão de débito",
+    "CREDIT_CARD": "Cartão de crédito",
+    "BOLETO": "Boleto",
+    "BANK_TRANSFER": "Transferência bancária"
+  },
+  "pay": {
+    "title": "Registrar pagamento",
+    "description": "{{description}}: {{amount}}",
+    "paidOn": "Data do pagamento",
+    "method": "Forma de pagamento",
+    "final": "Uma conta paga não pode mais ser editada nem cancelada.",
+    "confirm": "Registrar pagamento",
+    "done": "Pagamento de \"{{description}}\" registrado",
+    "saveFirst": "Salve as alterações antes de registrar o pagamento."
+  },
+  "cancel": {
+    "title": "Cancelar esta conta?",
+    "description": "Ela continua no histórico como cancelada e não pode mais ser paga.",
+    "keep": "Manter a conta",
+    "confirm": "Cancelar conta",
+    "done": "Conta cancelada"
+  },
+  "view": {
+    "toPay": "A pagar",
+    "created": "Criada",
+    "paymentRecorded": "Pagamento registrado",
+    "cancelled": "Cancelada",
+    "order": "Pedido de compra"
+  },
+  "order": {
+    "number": "Pedido #{{number}}",
+    "create": "Criar conta a pagar",
+    "see": "Ver a conta",
+    "description": "Com o total recebido no pedido #{{number}}.",
+    "billDescription": "Pedido de compra #{{number}}",
+    "duplicate": "O pedido #{{number}} já tem uma conta",
+    "nothing": "O pedido #{{number}} não tem nada recebido a pagar",
+    "error": "Não foi possível carregar o pedido de compra",
+    "back": "Voltar para compras"
+  },
+  "export": {
+    "filename": "contas-a-pagar"
+  }
+}

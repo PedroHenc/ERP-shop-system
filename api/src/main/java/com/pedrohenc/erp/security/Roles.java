@@ -24,6 +24,8 @@ public final class Roles {
     public static final String SALES_CANCEL = "hasAnyRole('ADMIN','MANAGER')";
     /** The reports (values of stock and movements). */
     public static final String REPORTS = "hasAnyRole('ADMIN','MANAGER')";
+    /** The finance module (accounts payable): reading and changing. */
+    public static final String FINANCE = "hasAnyRole('ADMIN','MANAGER')";
     public static final String ADMIN = "hasRole('ADMIN')";
 
     private Roles() {

@@ -1,0 +1,105 @@
+{
+  "title": "Accounts payable",
+  "description": "What the store owes: what is due, what is late and what was paid.",
+  "status": {
+    "OPEN": "Open",
+    "PAID": "Paid",
+    "CANCELLED": "Cancelled",
+    "overdue_one": "{{count}} day overdue",
+    "overdue_other": "{{count}} days overdue",
+    "dueToday": "Due today"
+  },
+  "list": {
+    "label": "Bills to pay",
+    "new": "New bill",
+    "error": "Could not load the bills",
+    "emptyTitle": "No open bills",
+    "emptyDescription": "Add rent, taxes or supplier bills. A received purchase order can become a bill too.",
+    "statusLabel": "Status",
+    "view": {
+      "open": "Open",
+      "overdue": "Overdue",
+      "paid": "Paid",
+      "cancelled": "Cancelled",
+      "all": "All"
+    },
+    "search": "Search bill or supplier",
+    "anySupplier": "Any supplier",
+    "dueFrom": "Due from",
+    "dueTo": "Due until",
+    "due": "due {{date}}",
+    "paidOn": "paid {{date}}",
+    "pay": "Pay",
+    "payOne": "Pay {{description}}"
+  },
+  "form": {
+    "newTitle": "New bill",
+    "newDescription": "What has to be paid, to whom and until when.",
+    "editTitle": "Bill",
+    "notFound": "Bill not found",
+    "back": "Back to accounts payable",
+    "description": "Description",
+    "descriptionPlaceholder": "Rent, electricity, supplier invoice…",
+    "supplier": "Supplier",
+    "noSupplier": "No supplier",
+    "amount": "Amount",
+    "dueDate": "Due date",
+    "notes": "Notes",
+    "notesPlaceholder": "Barcode, Pix key, installment…",
+    "fromOrder": "Supplier and amount come from",
+    "saved": "Bill saved",
+    "saveError": "Could not save the bill"
+  },
+  "validation": {
+    "required": "Enter a description",
+    "maxLength200": "Use up to 200 characters",
+    "amount": "Enter an amount above zero, with up to 2 decimals",
+    "dueDate": "Choose the due date"
+  },
+  "method": {
+    "CASH": "Cash",
+    "PIX": "Pix",
+    "DEBIT_CARD": "Debit card",
+    "CREDIT_CARD": "Credit card",
+    "BOLETO": "Boleto",
+    "BANK_TRANSFER": "Bank transfer"
+  },
+  "pay": {
+    "title": "Record payment",
+    "description": "{{description}}: {{amount}}",
+    "paidOn": "Payment date",
+    "method": "Payment method",
+    "final": "A paid bill can no longer be edited or cancelled.",
+    "confirm": "Record payment",
+    "done": "Payment of \"{{description}}\" recorded",
+    "saveFirst": "Save the changes before recording the payment."
+  },
+  "cancel": {
+    "title": "Cancel this bill?",
+    "description": "It stays in the history as cancelled and can no longer be paid.",
+    "keep": "Keep the bill",
+    "confirm": "Cancel bill",
+    "done": "Bill cancelled"
+  },
+  "view": {
+    "toPay": "To pay",
+    "created": "Created",
+    "paymentRecorded": "Payment recorded",
+    "cancelled": "Cancelled",
+    "order": "Purchase order"
+  },
+  "order": {
+    "number": "Order #{{number}}",
+    "create": "Create bill to pay",
+    "see": "See the bill",
+    "description": "With the total received in order #{{number}}.",
+    "billDescription": "Purchase order #{{number}}",
+    "duplicate": "Order #{{number}} already has a bill",
+    "nothing": "Order #{{number}} has nothing received to pay for",
+    "error": "Could not load the purchase order",
+    "back": "Back to purchases"
+  },
+  "export": {
+    "filename": "accounts-payable"
+  }
+}
