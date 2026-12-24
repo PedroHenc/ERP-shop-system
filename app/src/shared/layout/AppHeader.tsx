@@ -18,8 +18,8 @@ function isActivePath(pathname: string, to: string): boolean {
 
 /**
  * The design's top bar: brand on the left, the main navigation centred as a pill track where one ink
- * pill slides to the current page, preferences and the user menu on the right. Below 1440px (where all
- * nine tabs with their emojis no longer fit between the brand and the tools) the navigation drops to its
+ * pill slides to the current page, preferences and the user menu on the right. Below 1640px (where all
+ * ten tabs with their emojis no longer fit between the brand and the tools) the navigation drops to its
  * own full-width row, and scrolls sideways if it still does not fit.
  */
 export function AppHeader({ scrolled }: { scrolled: boolean }) {
@@ -38,7 +38,7 @@ export function AppHeader({ scrolled }: { scrolled: boolean }) {
         scrolled && 'border-border',
       )}
     >
-      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-4 py-3 min-[1440px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-8">
+      <div className="mx-auto grid w-full max-w-[1400px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-4 py-3 min-[1640px]:max-w-[1640px] min-[1640px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-8">
         <Link
           to="/"
           aria-label={store?.name ?? t('appName')}
@@ -52,7 +52,7 @@ export function AppHeader({ scrolled }: { scrolled: boolean }) {
 
         <nav
           aria-label={t('nav.label')}
-          className="col-span-2 row-start-2 flex min-w-0 justify-center min-[1440px]:col-span-1 min-[1440px]:col-start-2 min-[1440px]:row-start-1"
+          className="col-span-2 row-start-2 flex min-w-0 justify-center min-[1640px]:col-span-1 min-[1640px]:col-start-2 min-[1640px]:row-start-1"
         >
           <ul className="bg-card flex min-w-0 max-w-full gap-1 overflow-x-auto rounded-full p-[5px] shadow-[var(--shadow-card)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {visibleItems.map((item) => {

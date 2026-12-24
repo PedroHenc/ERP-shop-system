@@ -5,6 +5,7 @@ import enCommon from '@/locales/en/common.json'
 import enAuth from '@/locales/en/auth.json'
 import enBrands from '@/locales/en/brands.json'
 import enSuppliers from '@/locales/en/suppliers.json'
+import enPayables from '@/locales/en/payables.json'
 import enProducts from '@/locales/en/products.json'
 import enPurchases from '@/locales/en/purchases.json'
 import enReports from '@/locales/en/reports.json'
@@ -17,6 +18,7 @@ import ptBRCommon from '@/locales/pt-BR/common.json'
 import ptBRAuth from '@/locales/pt-BR/auth.json'
 import ptBRBrands from '@/locales/pt-BR/brands.json'
 import ptBRSuppliers from '@/locales/pt-BR/suppliers.json'
+import ptBRPayables from '@/locales/pt-BR/payables.json'
 import ptBRProducts from '@/locales/pt-BR/products.json'
 import ptBRPurchases from '@/locales/pt-BR/purchases.json'
 import ptBRReports from '@/locales/pt-BR/reports.json'
@@ -34,6 +36,7 @@ export const resources = {
   en: {
     common: enCommon,
     auth: enAuth,
+    payables: enPayables,
     products: enProducts,
     purchases: enPurchases,
     brands: enBrands,
@@ -48,6 +51,7 @@ export const resources = {
   'pt-BR': {
     common: ptBRCommon,
     auth: ptBRAuth,
+    payables: ptBRPayables,
     products: ptBRProducts,
     purchases: ptBRPurchases,
     brands: ptBRBrands,

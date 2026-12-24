@@ -254,8 +254,13 @@ POST   /scan-sessions/{id}/close
 POST   /scan/preview
 POST   /scan/submit
 
-GET    /financeiro/contas-a-pagar
-GET    /financeiro/contas-a-receber
+GET    /payables/page?status=&overdue=&zone=&supplierId=&purchaseOrderId=&search=&dueFrom=&dueTo=
+GET    /payables/{id}
+POST   /payables
+POST   /payables/from-purchase-order/{orderId}
+PUT    /payables/{id}
+POST   /payables/{id}/pay
+POST   /payables/{id}/cancel
 
 GET    /reports/sales?from=&to=&zone=
 GET    /reports/stock?from=&to=&zone=
@@ -309,6 +314,13 @@ Cada código novo vira uma linha com o código de barras preenchido e o SKU suge
 - **Copiar texto do pedido**: gera uma lista pronta para colar numa mensagem ao fornecedor.
 - **Fornecedores** ficam dentro de Compras: a aba Compras também fica marcada em `/suppliers`.
 
+**Contas a pagar.** Em "Financeiro" (Admin e Gerente), a primeira parte do módulo Financeiro; contas a receber, fluxo de caixa e conciliação ainda não existem.
+- **Conta**: descrição, fornecedor opcional, valor, vencimento e observações. Nasce em aberto (`OPEN`) e pode ser editada até ser paga (`PAID`) ou cancelada (`CANCELLED`); as duas situações são finais.
+- **Vencida** não é uma situação gravada: é uma conta em aberto com vencimento anterior a hoje, no fuso `zone` (IANA) de quem consulta. `overdue=true` traz só essas, e a lista as destaca em vermelho com os dias de atraso.
+- **Ordem**: contas em aberto e vencidas vêm da mais urgente para a menos urgente; as outras listas, do vencimento mais recente para o mais antigo. `search` procura na descrição e no nome do fornecedor; `dueFrom` e `dueTo` são inclusivos.
+- **Pagamento** (`POST /payables/{id}/pay`): data do pagamento (hoje ou antes) e forma (Pix, boleto, transferência, dinheiro ou cartão). A conta é paga pelo valor inteiro; não há pagamento parcial, juros nem desconto.
+- **A partir de um pedido de compra** (`POST /payables/from-purchase-order/{orderId}`): só de um pedido recebido, com o fornecedor e o total recebido dele, que não mudam na conta. Cada pedido tem no máximo uma conta não cancelada: o pedido é travado durante a criação, e um índice único no banco garante a regra. Se a conta for cancelada, o pedido pode gerar outra. Na tela do pedido, o botão "Criar conta a pagar" vira "Ver a conta" quando ela já existe.
+
 **Limpeza.** Um job diário (04:30, configurável em `app.scan-cleanup.cron`) apaga as sessões de leitura de código vencidas há mais de um dia.
 
 **Relatórios.** `GET /reports/stock` resume um período de até um ano: valor que entrou e que saiu (quantidade × preço de venda atual, já que ainda não há preço de custo), uma série diária agrupada no fuso `zone` (IANA) de quem consulta, os produtos que mais saíram, perdas e avarias, movimentações por motivo e o valor do estoque de hoje por categoria. `from` (inclusivo) e `to` (exclusivo) são instantes, e o navegador os calcula a partir dos dias locais. No app, cada lista (produtos, marcas, fornecedores, usuários e movimentações) e cada seção dos relatórios exporta CSV com os filtros atuais e todas as páginas, até 10 mil linhas. Em pt-BR o arquivo usa `;` e vírgula decimal, que é o que o Excel espera.
@@ -332,6 +344,7 @@ Os perfis são `ADMIN` (Admin), `MANAGER` (Gerente), `STOCK` (Estoque) e `CASHIE
 | Estoque: movimentar e ver o histórico | ✔ | ✔ | ✔ | — |
 | Fornecedores: ler | ✔ | ✔ | ✔ | — |
 | Fornecedores: criar, editar, status | ✔ | ✔ | — | — |
+| Financeiro (contas a pagar): tudo | ✔ | ✔ | — | — |
 | Relatórios | ✔ | ✔ | — | — |
 | Usuários: tudo | ✔ | — | — | — |
 | `/auth/me` e troca da própria senha | ✔ | ✔ | ✔ | ✔ |
@@ -355,7 +368,7 @@ Controle de acesso a nível de rota (front) e endpoint (backend, via `@PreAuthor
 
 ### Fase 3 — Gestão
 
-- Financeiro (contas a pagar/receber, caixa)
+- Financeiro: contas a pagar (entregue), contas a receber e caixa
 - Relatórios e dashboard
 
 ### Fase 4 — Evolução

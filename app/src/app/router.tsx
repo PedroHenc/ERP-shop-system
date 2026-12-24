@@ -12,6 +12,8 @@ import { PosPage } from '@/features/sales/pages/PosPage'
 import { SalesPage } from '@/features/sales/pages/SalesPage'
 import { PurchaseOrderPage } from '@/features/purchases/pages/PurchaseOrderPage'
 import { PurchaseOrdersPage } from '@/features/purchases/pages/PurchaseOrdersPage'
+import { PayablePage } from '@/features/payables/pages/PayablePage'
+import { PayablesPage } from '@/features/payables/pages/PayablesPage'
 import { StoreSettingsPage } from '@/features/store/pages/StoreSettingsPage'
 import { StockMovementsPage } from '@/features/stock/pages/StockMovementsPage'
 import { SupplierFormPage } from '@/features/suppliers/pages/SupplierFormPage'
@@ -171,6 +173,33 @@ export const routes: RouteObject[] = [
             element: (
               <RequireRole permission="purchases.read">
                 <PurchaseOrderPage />
+              </RequireRole>
+            ),
+          },
+          {
+            path: 'payables',
+            ...h({ labelKey: 'nav.finance' }),
+            element: (
+              <RequireRole permission="finance.manage">
+                <PayablesPage />
+              </RequireRole>
+            ),
+          },
+          {
+            path: 'payables/new',
+            ...h({ labelKey: 'nav.finance', to: '/payables' }, { labelKey: 'breadcrumb.new' }),
+            element: (
+              <RequireRole permission="finance.manage">
+                <PayablePage />
+              </RequireRole>
+            ),
+          },
+          {
+            path: 'payables/:id',
+            ...h({ labelKey: 'nav.finance', to: '/payables' }, { labelKey: 'breadcrumb.payable' }),
+            element: (
+              <RequireRole permission="finance.manage">
+                <PayablePage />
               </RequireRole>
             ),
           },

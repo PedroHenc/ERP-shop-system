@@ -22,6 +22,7 @@ import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { OrderBillLink } from '@/features/payables/components/OrderBillLink'
 import type { Product, UnitOfMeasure } from '@/features/products/types'
 import { useFormatQuantity } from '@/features/stock/format'
 import { useStore } from '@/features/store/queries'
@@ -651,6 +652,7 @@ function OrderView({ order }: { order: PurchaseOrder }) {
                   {t('actions.receive')}
                 </Button>
               ) : null}
+              {received && order.receivedTotal ? <OrderBillLink orderId={order.id} /> : null}
               {order.status !== 'CANCELLED' ? (
                 <Button type="button" variant="outline" onClick={copyText}>
                   <RiClipboardLine data-icon="inline-start" />

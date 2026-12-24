@@ -24,7 +24,8 @@
       "purchasing": "Compras",
       "admin": "Administração"
     },
-    "purchases": "Compras"
+    "purchases": "Compras",
+    "finance": "Financeiro"
   },
   "actions": {
     "save": "Salvar",
@@ -173,7 +174,8 @@
     "profile": "Meu perfil",
     "store": "Minha loja",
     "batch": "Vários produtos",
-    "order": "Pedido"
+    "order": "Pedido",
+    "payable": "Conta"
   },
   "form": {
     "unsaved": "Alterações não salvas",
