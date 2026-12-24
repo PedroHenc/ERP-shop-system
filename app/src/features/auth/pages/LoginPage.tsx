@@ -13,7 +13,6 @@ import { Button } from '@/components/ui/button'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { isApiError } from '@/shared/api/http'
-import { PreferencesMenu } from '@/shared/layout/PreferencesMenu'
 import { SegmentedControl } from '@/shared/components/SegmentedControl'
 import { AuthSubmitButton, PasswordInput, authInputClasses, useAuthErrorText } from '../components/auth-fields'
 import { HeroSpiral } from '../components/HeroSpiral'
@@ -142,10 +141,7 @@ export function LoginPage({ initialView = 'login' }: LoginPageProps) {
         </motion.div>
       </motion.section>
 
-      <main className="relative flex flex-col items-center justify-center px-2 py-6">
-        <div className="absolute top-0 right-0 z-10">
-          <PreferencesMenu />
-        </div>
+      <main className="flex flex-col items-center justify-center px-2 py-6">
         <motion.div
           className="flex w-full max-w-[440px] flex-col gap-7"
           initial={{ opacity: 0, y: 24 }}
