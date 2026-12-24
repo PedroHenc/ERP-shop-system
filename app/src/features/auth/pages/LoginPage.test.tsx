@@ -24,6 +24,13 @@ async function fillAndSubmit(user: ReturnType<typeof renderRoute>['user']) {
 }
 
 describe('LoginPage', () => {
+  it.each(['/login', '/join#code'])('has no preferences button on %s', async (route) => {
+    renderRoute(route, { role: null })
+
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Preferences' })).not.toBeInTheDocument()
+  })
+
   it('signs in and goes to the redirect target', async () => {
     const body = vi.fn()
     mockLogin(body)
